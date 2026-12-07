@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101616" />
+    <title>IRON SIGHT — FPS Arena</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main id="game">
+      <div id="viewport"></div>
+      <div class="vignette"></div>
+
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">I</span><span>IRON SIGHT</span></div>
+        <div class="match-info"><span class="live-dot"></span> ARENA SKIRMISH <span class="separator">/</span> 5V5 TEAM DEATHMATCH</div>
+        <button id="pause-button" class="icon-button" aria-label="일시정지">Ⅱ</button>
+      </header>
+
+      <div class="team-score" aria-label="팀 점수">
+        <span class="team-blue">BLUE</span><strong id="blue-score">00</strong>
+        <span class="score-divider">:</span>
+        <strong id="red-score">00</strong><span class="team-red">RED</span>
+        <small>FIRST TO 50</small>
+      </div>
+
+      <section class="hud" aria-label="전투 정보">
+        <div class="hud-left">
+          <div class="stat-card vitals">
+            <div class="stat-heading"><span class="stat-icon">+</span><span>체력</span><strong id="health-value">100</strong></div>
+            <div class="meter"><div id="health-meter" class="meter-fill health-fill"></div></div>
+            <div class="secondary-stat"><span>방어력</span><strong id="armor-value">50</strong></div>
+          </div>
+          <div class="stat-card score-card">
+            <span class="eyebrow">YOUR ELIMS</span>
+            <strong id="score-value">00</strong>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div id="hit-marker" class="hit-marker">×</div>
+          <div class="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
+          <div id="status-message" class="status-message"></div>
+        </div>
+
+        <div class="hud-right">
+          <div class="ammo-card">
+            <div class="weapon-label"><span id="weapon-category">ASSAULT RIFLE</span><span id="weapon-name">M4A1</span></div>
+            <div class="ammo-count"><strong id="ammo-value">30</strong><span>/</span><span id="reserve-value">120</span></div>
+            <div class="ammo-caption">탄창 <span id="mag-value">30</span> · 보유 <span id="reserve-caption">120</span></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="weapon-panel">
+        <label for="weapon-select"><span class="eyebrow">LOADOUT</span><span class="weapon-panel-title">무기 선택</span></label>
+        <select id="category-select" aria-label="무기 종류"></select>
+        <select id="weapon-select" aria-label="총 선택"></select>
+        <div class="weapon-stats"><span>피해량 <b id="damage-stat">24</b></span><span>연사력 <b id="rate-stat">0.10s</b></span></div>
+      </aside>
+
+      <div class="bottom-hints">
+        <span><kbd>W A S D</kbd> 이동</span><span><kbd>SHIFT</kbd> 질주 전환</span><span><kbd>SPACE</kbd> 점프</span>
+        <span><kbd>마우스</kbd> 조준</span><span><kbd>좌클릭</kbd> 사격</span><span><kbd>우클릭</kbd> 웅크리기 전환</span><span><kbd>R</kbd> 재장전</span><span><kbd>ESC</kbd> 일시정지</span>
+      </div>
+
+      <section id="start-screen" class="screen">
+        <div class="screen-card">
+          <div class="eyebrow">COMBAT SIMULATION · 01</div>
+          <h1 id="start-title">IRON<br /><em>SIGHT</em></h1>
+          <p id="start-description">무장을 선택하고 5대5 팀 데스매치에 참가하세요.</p>
+          <div class="start-loadout">
+            <label for="start-category-select">주무기 종류</label>
+            <select id="start-category-select" aria-label="시작 무기 종류"></select>
+            <label for="start-weapon-select">주무기 선택</label>
+            <select id="start-weapon-select" aria-label="시작 총 선택"></select>
+          </div>
+          <div class="briefing">
+            <div><span>작전 구역</span><strong>DUST RING ARENA</strong></div>
+            <div><span>전력 구성</span><strong>5 BLUE vs 5 FBI</strong></div>
+            <div><span>승리 조건</span><strong>FIRST TEAM TO 50</strong></div>
+            <div><span>무기고</span><strong>50 WEAPONS</strong></div>
+          </div>
+          <button id="start-button" class="primary-button"><span id="start-button-label">전투 시작</span><span>→</span></button>
+          <small>최상의 경험을 위해 마우스 포인터 잠금이 필요합니다.</small>
+        </div>
+      </section>
+
+      <section id="pause-screen" class="screen hidden">
+        <div class="screen-card compact-card">
+          <div class="eyebrow">SIMULATION PAUSED</div>
+          <h2>전투 일시정지</h2>
+          <p>다시 전장으로 돌아갈 준비가 되면 계속하세요.</p>
+          <button id="resume-button" class="primary-button">계속하기 <span>→</span></button>
+        </div>
+      </section>
+      <div id="damage-flash"></div>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
